@@ -1,0 +1,51 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../app/Plugins/KuzaAdminPlugin/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../vendor/filament/**/*.blade.php';
+
+@theme {
+  --color-primary-50: #fff7ed;
+  --color-primary-100: #ffedd5;
+  --color-primary-200: #fed7aa;
+  --color-primary-300: #fdba74;
+  --color-primary-400: #fb923c;
+  --color-primary-500: #f97316;
+  --color-primary-600: #ff5f00;
+  --color-primary-700: #c2410c;
+  --color-primary-800: #9a3412;
+  --color-primary-900: #7c2d12;
+  --color-primary-950: #431407;
+}
+
+@layer components {
+    /* --- TOP BAR --- */
+    .fi-topbar {
+        @apply bg-primary-600 border-none shadow-md dark:bg-[#0b0b0b] dark:border-b dark:border-gray-800 dark:shadow-none;
+    }
+
+    html:not(.dark) .fi-topbar,
+    html:not(.dark) .fi-topbar button,
+    html:not(.dark) .fi-topbar a {
+        @apply text-white hover:text-gray-100;
+    }
+
+    /* --- SIDEBAR --- */
+    .fi-sidebar {
+        @apply bg-white shadow-xl ring-1 ring-gray-950/5 dark:bg-[#161616] dark:ring-gray-800;
+    }
+
+    .fi-sidebar-item-active > a {
+        @apply !bg-primary-600 !text-white !rounded-r-full !rounded-l-none !transition-all;
+    }
+    
+    .fi-sidebar-item > a:hover {
+        @apply rounded-r-full rounded-l-none bg-primary-50 dark:bg-gray-800 transition-all;
+    }
+
+    /* --- MAIN BACKGROUND --- */
+    html.dark body {
+        @apply bg-[#0b0b0b]; 
+    }
+}

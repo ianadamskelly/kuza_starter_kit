@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@config "./tailwind.config.js";
+
+@layer components {
+    /* --- TOP BAR --- */
+    /* Light Mode: Solid Orange | Dark Mode: Deep Gray/Black */
+    .fi-topbar {
+        @apply bg-primary-600 border-none shadow-md dark:bg-[#0b0b0b] dark:border-b dark:border-gray-800 dark:shadow-none;
+    }
+
+    /* Force top bar icons/text to be white in light mode so they are visible on the orange background */
+    html:not(.dark) .fi-topbar,
+    html:not(.dark) .fi-topbar button,
+    html:not(.dark) .fi-topbar a {
+        @apply text-white hover:text-gray-100;
+    }
+
+    /* --- SIDEBAR --- */
+    /* Light Mode: White with shadow | Dark Mode: Elevated Dark Gray */
+    .fi-sidebar {
+        @apply bg-white shadow-xl ring-1 ring-gray-950/5 dark:bg-[#161616] dark:ring-gray-800;
+    }
+
+    /* Active Sidebar Item: The solid orange pill with a flat left edge and rounded right edge */
+    .fi-sidebar-item-active > a {
+        @apply !bg-primary-600 !text-white !rounded-r-full !rounded-l-none !transition-all;
+    }
+    
+    /* Standard Sidebar Item Hover: Subtle background shift, maintaining the pill shape */
+    .fi-sidebar-item > a:hover {
+        @apply rounded-r-full rounded-l-none bg-primary-50 dark:bg-gray-800 transition-all;
+    }
+
+    /* --- MAIN BACKGROUND --- */
+    /* Match the premium deep black from your dark mode screenshots */
+    html.dark body {
+        @apply bg-[#0b0b0b]; 
+    }
+}
